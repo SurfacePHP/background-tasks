@@ -1,14 +1,42 @@
-# surfacephp/background-tasks
+<p align="center">
+  <a href="https://github.com/SurfacePHP/surface"><img src="docs/banner.svg" alt="SurfacePHP Background Tasks" width="100%"></a>
+</p>
 
-Deferred Android jobs with optional notification. schedule replaces the same positive job ID. Delay is a minimum in seconds, not an exact alarm. Pass a title to post a notification after granting POST_NOTIFICATIONS. drain consumes completed IDs on next foreground use. No headless PHP, reboot persistence or guaranteed timing.
+<p align="center"><strong>Schedule a job on Android and collect completed job IDs when your app resumes.</strong></p>
 
-Android 13+ · MIT. Install from a private Composer repository and rebuild the app.
-Each call returns a `Surface\NativeRequest`; handle errors and cancellation.
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="src/BackgroundTasks.php">PHP API</a> ·
+  <a href="https://github.com/SurfacePHP/surface/blob/main/docs/plugins.md">Plugin guide</a> ·
+  <a href="LICENSE">MIT</a>
+</p>
+
+## Installation
+
+```sh
+composer require surfacephp/background-tasks
+```
+
+Rebuild your Android app (API 33+).
+
+## Usage
+
+Schedule job 42 at least 15 minutes from now:
 
 ```php
 use Surface\BackgroundTasks\BackgroundTasks;
+
+$job = BackgroundTasks::schedule(42, delaySeconds: 900);
 ```
+
+<details>
+<summary>API notes and limitations</summary>
+
+Deferred Android jobs with optional notification. schedule replaces the same positive job ID. Delay is a minimum in seconds, not an exact alarm. Pass a title to post a notification after granting POST_NOTIFICATIONS. drain consumes completed IDs on next foreground use. No headless PHP, reboot persistence or guaranteed timing.
 
 - `BackgroundTasks::schedule(int $id, int $delaySeconds, string $title = '', string $body = '')`
 - `BackgroundTasks::cancel(int $id)`
 - `BackgroundTasks::drain()`
+
+</details>
