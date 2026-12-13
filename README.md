@@ -5,6 +5,10 @@
 <p align="center"><strong>Schedule a job on Android and collect completed job IDs when your app resumes.</strong></p>
 
 <p align="center">
+  <a href="https://packagist.org/packages/surfacephp/background-tasks"><img alt="Packagist downloads" src="https://img.shields.io/packagist/dt/surfacephp/background-tasks?style=flat-square&amp;logo=packagist"></a>
+</p>
+
+<p align="center">
   <a href="#installation">Installation</a> ·
   <a href="#usage">Usage</a> ·
   <a href="src/BackgroundTasks.php">PHP API</a> ·
