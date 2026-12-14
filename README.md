@@ -25,6 +25,10 @@ composer require surfacephp/background-tasks
 
 Rebuild your Android app (API 33+).
 
+The iOS development backend groups pending IDs into an app refresh task.
+iOS decides when it runs and may defer it indefinitely. Enable Background
+Fetch in the signed app; notifications require separate permission.
+
 ## Usage
 
 Schedule job 42 at least 15 minutes from now:
