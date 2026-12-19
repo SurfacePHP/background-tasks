@@ -53,3 +53,8 @@ Deferred Android jobs with optional notification. schedule replaces the same pos
 ## Sponsors
 
 **Fully funded by [Layeron](https://layeron.dev).** · [Open Collective](https://opencollective.com/surfacephp) · [Become a sponsor](https://github.com/SurfacePHP/surface#sponsors)
+
+
+## Desktop support
+
+Desktop: up to 256 one-shot deadlines stored under SURFACE_DATA_DIR or the user data directory keyed by SURFACE_APP_ID. Call drain on resume to consume expired IDs even after restart. Optional best-effort notifications run only while the scheduling process lives. No OS wakeup or background PHP.
